@@ -1,0 +1,282 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulador Sprint Scrum, Lean y DevOps</title><meta name="claude:search" content="Laboratorio individual de Lean IT, Scrum y DevOps: mapa de flujo, planificación y ejecución de un Sprint con imprevistos, métricas DORA e informe Word.">
+<style>
+:root{--bg:#f4f5f7;--card:#fff;--tx:#1f2328;--mut:#5b6470;--head:#2f2d2c;--gold:#ffc000;--teal:#007a66;--red:#b03020;--line:#d5d9df;--mint:#e4f4f0;--rose:#fbe9e7;--cream:#fff4cf}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,Segoe UI,Roboto,sans-serif}
+header{background:var(--head);color:var(--gold);padding:14px 18px;border-bottom:5px solid var(--teal)}header h1{margin:0;font-size:1.3rem}header p{margin:4px 0 0;color:#eee;font-size:.9rem}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 10px}
+nav button{flex:none;background:#fff;color:var(--head);border:1px solid var(--line);border-radius:20px;padding:6px 12px;font-size:.85rem}
+nav button.on{background:var(--head);color:var(--gold);border-color:var(--head)}
+main{max-width:980px;margin:0 auto;padding:14px}
+.step{display:none}.step.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 10px;font-size:1.15rem}h3{margin:14px 0 8px;font-size:1rem;color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+label.f{display:block;font-weight:600;margin:8px 0;font-size:.93rem}
+input[type=text],select,textarea{display:block;width:100%;font:inherit;font-weight:400;padding:9px;border:1px solid var(--line);border-radius:6px;background:#fff;margin-top:4px}
+textarea{min-height:90px;resize:vertical}
+label.opt{display:flex;gap:10px;border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer}
+label.opt:has(input:checked){border-color:var(--teal);background:var(--mint)}label.opt small{display:block;color:var(--mut)}
+button{font:inherit;font-weight:600;background:var(--teal);color:#fff;border:0;border-radius:8px;padding:9px 16px;cursor:pointer}
+button.sec{background:#fff;color:var(--head);border:1px solid var(--line)}button:disabled{opacity:.45;cursor:not-allowed}
+.q{border:1px solid var(--line);border-radius:8px;padding:11px;margin-bottom:8px}.q p{margin:0 0 6px}
+.q .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.q input{width:200px;margin:0}
+.q.ok{border-color:var(--teal);background:var(--mint)}.q.no{border-color:var(--red);background:var(--rose)}
+.fb{font-size:.88rem;margin-top:6px}.hint{color:var(--mut);font-size:.86rem}
+.count{font-size:.8rem;color:var(--mut)}.count.ok{color:var(--teal)}
+.note{background:var(--cream);border-radius:8px;padding:10px 12px;font-size:.92rem;margin:10px 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}.kpi{border:1px solid var(--line);border-radius:8px;padding:9px}.kpi span{display:block;color:var(--mut);font-size:.8rem}.kpi b{font-size:1.25rem}
+.good{color:var(--teal)}.bad{color:var(--red)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border:1px solid var(--line);padding:5px 8px;text-align:left}th{background:var(--head);color:var(--gold)}
+svg{width:100%;height:auto;max-width:720px;display:block}
+.foot{display:flex;justify-content:space-between;gap:8px;margin:8px 0 30px}
+.kan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kan>div{background:#eef0f3;border-radius:8px;padding:8px;min-height:90px;font-size:.82rem}.kan i{display:block;background:var(--cream);border-radius:6px;padding:5px 7px;margin-top:6px;font-style:normal}
+#preview{border:1px solid var(--line);border-radius:8px;padding:14px;background:#fff;max-height:520px;overflow:auto}#preview img{max-width:100%}
+</style></head><body>
+<header><h1>Laboratorio 2 · Lean IT, Scrum y DevOps</h1><p>Caja Wayra (ficticia) · app de pagos WayraMóvil · Trabajo individual con informe en Word</p></header>
+<nav></nav><main>
+<section class="step" data-t="Inicio"><div class="card"><h2>Tu misión</h2><p>Eres responsable de la entrega de cambios de WayraMóvil. En 45 a 60 minutos deberás <b>mapear el flujo</b>, <b>planificar y ejecutar un Sprint</b> con imprevistos, <b>calcular métricas DORA</b>, <b>interpretar</b> y entregar un <b>informe en Word</b>.</p><div id="idbox"></div></div></section>
+<section class="step" data-t="Flujo"><div class="card"><h2>Lean: mapa de flujo de valor</h2><div id="vsm"></div><div data-calc="c1 c2 c3"></div>
+<h3>Mejora el flujo (elige exactamente 2)</h3><div class="grid" id="lean"></div><div data-calc="c4"></div>
+<label class="f">¿Cuál es el mayor desperdicio, a qué tipo Lean corresponde y por qué elegiste esas dos mejoras?<textarea id="t-vsm" data-min="40"></textarea></label></div>
+<div class="card"><h2>Kanban: Ley de Little</h2><div id="little"></div><div data-calc="c5 c6"></div></div></section>
+<section class="step" data-t="Planning"><div class="card"><h2>Sprint Planning</h2><p><b>Product Goal:</b> "Que el cliente pueda pagar sin fallas y siempre sepa qué está pasando". Sprint de 10 días hábiles. <b id="capref"></b></p>
+<label class="f">Sprint Goal (una frase: qué valor se logra)<textarea id="t-goal" data-min="10"></textarea></label>
+<h3>Sprint Backlog</h3><div class="grid" id="bl"></div><p>Comprometido: <b id="pts">0</b> puntos · valor <b id="val">0</b></p>
+<h3>Definición de Terminado</h3><div class="grid" id="dod"></div>
+<div class="grid"><label class="f">Límite de trabajo en curso (WIP)<select id="wip" data-keep><option value="2">2 elementos</option><option value="3">3 elementos</option><option value="6" selected>6 elementos</option><option value="9">Sin límite</option></select></label></div>
+<h3>Prácticas DevOps (máximo 2; consumen capacidad)</h3><div class="grid" id="pr"></div></div></section>
+<section class="step" data-t="Sprint"><div class="card"><h2>Ejecuta el Sprint y decide ante los imprevistos</h2><div id="events"></div><p><button id="run">Ejecutar Sprint</button> <span class="hint" id="why"></span></p><p class="hint">Puedes repetir con otro plan. Cada corrida queda registrada.</p></div>
+<div class="card" id="res" hidden><h2>Sprint Review</h2><div class="kpis" id="kpis"></div><div id="burn"></div><p class="hint">Barras: puntos pendientes al final de cada día.</p>
+<label class="f">Recorre el Sprint día por día<input type="range" id="day" min="1" max="10" value="1" style="width:100%"></label><p id="daytxt"></p><div class="kan" id="kan"></div>
+<h3>Tus corridas</h3><div class="scroll"><table id="runs"></table></div></div>
+<div class="card"><h2>Calcula e interpreta el Sprint</h2><div id="need" class="note">Primero ejecuta el Sprint y elige la corrida final.</div><div data-calc="c7 c8"></div>
+<label class="f">¿Cumpliste el Sprint Goal? Explica qué hizo cada decisión ante los imprevistos.<textarea id="t-review" data-min="50"></textarea></label>
+<label class="f">Compara dos corridas: ¿qué cambiaste (WIP, alcance o prácticas) y qué efecto tuvo?<textarea id="t-compare" data-min="30"></textarea></label></div></section>
+<section class="step" data-t="DORA"><div class="card"><h2>DevOps: tu registro de despliegues del último mes</h2><p class="hint">Considera el mes como 4 semanas. Un despliegue "no planificado" se hizo para corregir un incidente.</p><div class="scroll" id="deploys"></div>
+<div data-calc="c9 c10 c11 c12 c13"></div>
+<label class="f">Diagnóstico: ¿cómo está el rendimiento y la inestabilidad? Propón dos prácticas concretas.<textarea id="t-dora" data-min="50"></textarea></label></div>
+<div class="card"><h2>Presupuesto de error</h2><div id="budget"></div><div data-calc="c14"></div>
+<label class="f">Decisión para el próximo lanzamiento<select id="dec" data-keep><option value="">Elige…</option><option>Lanzar con normalidad</option><option>Lanzar de forma gradual y con revisión adicional</option><option>Pausar funciones nuevas y estabilizar</option></select></label>
+<label class="f">Justifica la decisión ante el Product Owner.<textarea id="t-budget" data-min="30"></textarea></label></div></section>
+<section class="step" data-t="Informe"><div class="card"><h2>Retrospectiva y entrega</h2>
+<label class="f">¿Qué funcionó, qué frenó y qué acción medible harás (con responsable y fecha)?<textarea id="t-retro" data-min="50"></textarea></label>
+<label class="f">¿Cómo combinarías ITIL, Lean, Scrum y DevOps en una organización peruana que conozcas? ¿Qué obstáculo real esperas?<textarea id="t-apply" data-min="50"></textarea></label>
+<div id="check"></div><p><button id="dl">Descargar mi informe Word</button> <button class="sec" id="copy">Copiar informe</button> <button class="sec" id="prev">Actualizar vista previa</button></p><p id="dlmsg" class="hint" role="status"></p><div id="preview"></div></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* números: espacio de miles y coma decimal, como en las diapositivas */
+function fmt(n,d=0){const[a,b]=Math.abs(n).toFixed(d).split('.');return(n<0&&+n.toFixed(d)?'-':'')+a.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(b?','+b:'')}
+const sol=(n,d=0)=>'S/ '+fmt(n,d);
+function readNum(s){s=String(s).replace(/s\/\.?|%|\s/gi,'');if(!s)return[];const out=[];
+ if(s.includes('.')&&s.includes(',')){const dec=s.lastIndexOf('.')>s.lastIndexOf(',')?'.':',';out.push(Number(s.split(dec==='.'?',':'.').join('').replace(dec,'.')))}
+ else{if(/^-?\d+([.,]\d+)?$/.test(s))out.push(Number(s.replace(',','.')));if(/^-?\d{1,3}([.,]\d{3})+$/.test(s))out.push(Number(s.replace(/[.,]/g,'')))}
+ return out.filter(Number.isFinite)}
+function rng(seed){let h=2166136261;for(const c of seed){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return()=>{h+=0x6D2B79F5;let t=h;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}}
+const between=(r,min,max,step=1)=>min+Math.floor(r()*((max-min)/step+1))*step;
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+
+/* estado y guardado */
+let KEY='',S={id:null,calc:{},text:{},sel:{},runs:[],step:0};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function load(k){KEY=k;try{const v=JSON.parse(localStorage.getItem(k));if(v&&v.id)S=Object.assign(S,v)}catch(e){}}
+
+/* pasos */
+function go(i){const st=$$('.step');if(!S.id)i=0;i=Math.max(0,Math.min(i,st.length-1));S.step=i;save();st.forEach((e,k)=>e.classList.toggle('on',k===i));
+ $$('nav button').forEach((b,k)=>b.classList.toggle('on',k===i));if(window.onStep)onStep(i);window.scrollTo(0,0)}
+function initNav(){const st=$$('.step');$('nav').innerHTML=st.map((e,i)=>`<button data-go="${i}">${i}. ${e.dataset.t}</button>`).join('');
+ st.forEach((e,i)=>e.insertAdjacentHTML('beforeend',`<div class="foot">${i?`<button class="sec" data-go="${i-1}">← Anterior</button>`:'<span></span>'}${i<st.length-1?`<button data-go="${i+1}">Siguiente →</button>`:''}</div>`));
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)})}
+
+/* preguntas de cálculo: CALC[id]={q,ans(),tol,d,unit,hint,how()} */
+const CALC={};
+function renderCalc(){$$('[data-calc]').forEach(box=>{box.innerHTML=box.dataset.calc.split(' ').map(id=>{const c=CALC[id];return`<div class="q" id="q-${id}"><p>${c.q}</p><div class="row"><input type="text" inputmode="decimal" data-in="${id}" placeholder="Tu resultado ${c.unit}" aria-label="Resultado"><button class="sec" data-check="${id}">Comprobar</button></div>
+ <label class="f">Muestra tu operación<input type="text" data-op="${id}" placeholder="Ej.: (a − b) ÷ a × 100"></label><div class="fb" id="fb-${id}"></div></div>`}).join('')});
+ for(const id in CALC){const s=S.calc[id];if(!$(`[data-in="${id}"]`))continue;$(`[data-in="${id}"]`).value=s?.v||'';$(`[data-op="${id}"]`).value=s?.op||'';paint(id)}}
+function status(id){const c=CALC[id],s=S.calc[id];if(!s?.v)return'Sin responder';const a=c.ans();if(a===null)return'Pendiente';
+ return readNum(s.v).some(x=>Math.abs(x-a)<=c.tol)?(s.seen?'Correcto (vio la solución)':'Correcto'):'Por revisar'}
+function paint(id){const q=$('#q-'+id),f=$('#fb-'+id);if(!q)return;const s=S.calc[id],st=status(id);q.className='q';f.innerHTML='';if(!s?.n)return;
+ if(st.startsWith('Correcto')){q.className='q ok';f.textContent='✔ Correcto. Intentos: '+s.n}
+ else if(st==='Pendiente')f.textContent='Primero completa la simulación.';
+ else{q.className='q no';f.innerHTML=`✖ Revisa tu cálculo (intento ${s.n}). Pista: ${CALC[id].hint}`+(s.n>=3&&!s.seen?` <button class="sec" data-sol="${id}">Ver solución (quedará registrado)</button>`:'')}
+ if(s.seen)f.innerHTML+=`<div>Solución: ${CALC[id].how()}</div>`}
+document.addEventListener('click',e=>{const c=e.target.dataset?.check,v=e.target.dataset?.sol;
+ if(c){const s=S.calc[c]||(S.calc[c]={n:0});s.v=$(`[data-in="${c}"]`).value.trim();s.op=$(`[data-op="${c}"]`).value.trim();if(s.v)s.n++;save();paint(c)}
+ if(v){S.calc[v].seen=true;save();paint(v)}});
+
+/* textos */
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+function counter(el){const c=el.parentElement.querySelector('.count');if(!c)return;const n=words(el.value),m=+el.dataset.min;c.textContent=`${n} de ${m} palabras mínimas`;c.className='count'+(n>=m?' ok':'')}
+function initText(){$$('textarea[data-min]').forEach(t=>{t.insertAdjacentHTML('afterend','<span class="count"></span>');t.value=S.text[t.id]||'';counter(t)})}
+document.addEventListener('input',e=>{const t=e.target;if(t.matches('textarea[data-min]')){S.text[t.id]=t.value;counter(t);save()}
+ else if(t.dataset.in||t.dataset.op){const id=t.dataset.in||t.dataset.op,s=S.calc[id]||(S.calc[id]={n:0});s[t.dataset.in?'v':'op']=t.value;save()}
+ else if(t.matches('[data-keep]')&&t.type==='text'){S.sel[t.id]=t.value;save()}});
+const label=t=>t.closest('label').firstChild.textContent.trim();
+
+/* gráficos: SVG en pantalla y PNG para el Word */
+function barChart({labels,values,line,min,max,unit,d=0,colors}){const W=720,H=300,L=62,B=34,T=18,w=(W-L-10)/values.length,y=v=>T+(H-T-B)*(1-(Math.max(min,Math.min(max,v))-min)/(max-min||1));
+ let s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial" font-size="12"><rect width="${W}" height="${H}" fill="#fff"/>`;
+ for(let k=0;k<=4;k++){const v=min+(max-min)*k/4;s+=`<line x1="${L}" x2="${W-6}" y1="${y(v)}" y2="${y(v)}" stroke="#e3e6ea"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end" fill="#555">${fmt(v,d)}</text>`}
+ values.forEach((v,i)=>{const x=L+i*w+w*.15;s+=`<rect x="${x}" y="${y(v)}" width="${w*.7}" height="${Math.max(1,H-B-y(v))}" fill="${colors?colors[i]:'#007a66'}"/><text x="${x+w*.35}" y="${H-B+16}" text-anchor="middle" fill="#333">${esc(labels[i])}</text>`});
+ if(line!==undefined)s+=`<line x1="${L}" x2="${W-6}" y1="${y(line)}" y2="${y(line)}" stroke="#b03020" stroke-width="2" stroke-dasharray="6 4"/>`;
+ return s+`<text x="${L}" y="12" fill="#555">${esc(unit)}</text></svg>`}
+function svgPng(svg){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>{const c=document.createElement('canvas');c.width=1440;c.height=600;c.getContext('2d').drawImage(i,0,0,1440,600);ok(c.toDataURL('image/png'))};i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)})}
+
+/* generador .docx (zip sin compresión) */
+const CRC=[...Array(256)].map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc=u=>{let c=~0;for(const b of u)c=CRC[(c^b)&255]^(c>>>8);return(~c)>>>0};
+function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;const le=(...a)=>{const o=[];for(const[v,n]of a)for(let k=0;k<n;k++)o.push(v>>>8*k&255);return new Uint8Array(o)};
+ for(const[name,data]of files){const n=enc.encode(name),d=typeof data==='string'?enc.encode(data):data,c=crc(d);
+  const h=le([0x04034b50,4],[20,2],[0x800,2],[0,2],[0,2],[0x21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2]);parts.push(h,n,d);
+  cen.push(le([0x02014b50,4],[20,2],[20,2],[0x800,2],[0,2],[0,2],[0x21,2],[c,4],[d.length,4],[d.length,4],[n.length,2],[0,2],[0,2],[0,2],[0,2],[0,4],[off,4]),n);off+=h.length+n.length+d.length}
+ const size=cen.reduce((a,b)=>a+b.length,0);return new Blob([...parts,...cen,le([0x06054b50,4],[0,2],[0,2],[files.length,2],[files.length,2],[size,4],[off,4],[0,2])],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
+const xml=s=>esc(String(s??'').replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,''));
+/* bloques: ['h1',t] ['h2',t] ['p',t] ['t',filas,anchos] ['img',dataUrl] */
+function docx(blocks){const media=[];
+ const run=(t,o='')=>String(t).split('\n').map((l,i)=>`<w:r><w:rPr>${o}</w:rPr>${i?'<w:br/>':''}<w:t xml:space="preserve">${xml(l)}</w:t></w:r>`).join('');
+ const par=(t,style,o)=>`<w:p>${style?`<w:pPr><w:pStyle w:val="${style}"/></w:pPr>`:''}${run(t,o)}</w:p>`;
+ const body=blocks.map(([k,a,w])=>{if(k==='h1')return par(a,'Heading1');if(k==='h2')return par(a,'Heading2');if(k==='title')return par(a,'Title');if(k==='p')return par(a);
+  if(k==='img'){media.push(a.split(',')[1]);const n=media.length,cx=5943600,cy=2476500;return`<w:p><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Grafico ${n}" descr="Gráfico de la simulación"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="g${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="img${n}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`}
+  const tw=w||a[0].map(()=>Math.floor(9360/a[0].length)),bd=['top','left','bottom','right','insideH','insideV'].map(x=>`<w:${x} w:val="single" w:sz="4" w:color="A6ADB5"/>`).join('');
+  return`<w:tbl><w:tblPr><w:tblW w:w="${tw.reduce((x,y)=>x+y,0)}" w:type="dxa"/><w:tblBorders>${bd}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="90" w:type="dxa"/><w:right w:w="90" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${tw.map(x=>`<w:gridCol w:w="${x}"/>`).join('')}</w:tblGrid>`+
+  a.map((r,i)=>`<w:tr>${i?'':'<w:trPr><w:tblHeader/></w:trPr>'}${r.map((c,j)=>`<w:tc><w:tcPr><w:tcW w:w="${tw[j]}" w:type="dxa"/>${i?'':'<w:shd w:val="clear" w:color="auto" w:fill="2F2D2C"/>'}</w:tcPr><w:p><w:pPr><w:spacing w:before="20" w:after="20"/></w:pPr>${run(c,(i?'':'<w:b/><w:color w:val="FFC000"/>')+'<w:sz w:val="18"/>')}</w:p></w:tc>`).join('')}</w:tr>`).join('')+'</w:tbl><w:p/>'}).join('');
+ const st=(id,name,sz,color,lvl)=>`<w:style w:type="paragraph" w:styleId="${id}"><w:name w:val="${name}"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:spacing w:before="220" w:after="100"/>${lvl===undefined?'':`<w:outlineLvl w:val="${lvl}"/>`}</w:pPr><w:rPr><w:b/><w:color w:val="${color}"/><w:sz w:val="${sz}"/></w:rPr></w:style>`;
+ const NS='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"',R='http://schemas.openxmlformats.org/officeDocument/2006/relationships';
+ const files=[['[Content_Types].xml',`<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`],
+  ['_rels/.rels',`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="r1" Type="${R}/officeDocument" Target="word/document.xml"/></Relationships>`],
+  ['word/styles.xml',`<?xml version="1.0" encoding="UTF-8"?><w:styles ${NS}><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="21"/><w:lang w:val="es-PE"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="100"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>${st('Title','Title',34,'2F2D2C')}${st('Heading1','heading 1',28,'007A66',0)}${st('Heading2','heading 2',23,'3B2E7E',1)}</w:styles>`],
+  ['word/document.xml',`<?xml version="1.0" encoding="UTF-8"?><w:document ${NS} xmlns:r="${R}" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1273" w:bottom="1134" w:left="1273" w:header="500" w:footer="500" w:gutter="0"/></w:sectPr></w:body></w:document>`],
+  ['word/_rels/document.xml.rels',`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="st" Type="${R}/styles" Target="styles.xml"/>${media.map((m,i)=>`<Relationship Id="img${i+1}" Type="${R}/image" Target="media/g${i+1}.png"/>`).join('')}</Relationships>`]];
+ media.forEach((m,i)=>files.push([`word/media/g${i+1}.png`,Uint8Array.from(atob(m),c=>c.charCodeAt(0))]));return zip(files)}
+const preview=blocks=>blocks.map(([k,a])=>k==='title'?`<h2>${esc(a)}</h2>`:k==='h1'?`<h3>${esc(a)}</h3>`:k==='h2'?`<p><b>${esc(a)}</b></p>`:k==='p'?`<p>${esc(a).replace(/\n/g,'<br>')}</p>`:k==='img'?`<img src="${a}" alt="Gráfico">`:`<div class="scroll"><table>${a.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table></div>`).join('');
+
+/* descarga: capacidad de Claude si existe; si no, enlace normal */
+const DL=window.claude?.use?window.claude.use('downloads').catch(()=>null):null;
+async function saveFile(blob,filename){const m=$('#dlmsg');try{if(window.claude?.use){const d=await DL;if(!d)throw{code:'unavailable'};await d.save({filename,data:blob})}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=filename;document.body.appendChild(a);a.click();a.remove()}
+ m.textContent='Informe generado: '+filename}catch(e){m.textContent=e.code==='declined'?'Descarga cancelada. Vuelve a pulsar el botón.':'Aquí no se puede descargar. Usa "Copiar informe" y pégalo en Word, o abre el archivo HTML en tu navegador.'}}
+function copyReport(){const el=$('#preview'),r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);let ok=false;try{ok=document.execCommand('copy')}catch(e){}$('#dlmsg').textContent=ok?'Informe copiado. Pégalo en un documento Word.':'Selecciona el informe y cópialo con Ctrl+C.'}
+const fileName=p=>`${p}_${(S.id.name+'_'+S.id.code).normalize('NFD').replace(/[^\w]+/g,'_')}.docx`;
+const calcRows=ids=>[['N.°','Se pidió','Mi resultado','Mi operación','Estado','Intentos'],...ids.map((id,i)=>[i+1,CALC[id].q.replace(/<[^>]+>/g,''),S.calc[id]?.v||'—',S.calc[id]?.op||'—',status(id),S.calc[id]?.n||0])];
+const calcScore=ids=>ids.filter(id=>status(id)==='Correcto').length;
+function idForm(){return`<div class="grid"><label class="f">Nombres y apellidos<input type="text" id="i-name"></label><label class="f">Código de estudiante<input type="text" id="i-code"></label><label class="f">Sección / NRC<input type="text" id="i-sec"></label><label class="f">Fecha<input type="text" id="i-date"></label></div><p><button id="start">Generar mi caso</button> <button class="sec" id="reset">Borrar mi avance</button></p><p class="hint" id="idmsg">Tus datos numéricos se generan a partir de tu código: cada estudiante tiene un caso distinto. El avance se guarda solo en este navegador.</p>`}
+function initId(onReady){$('#idbox').innerHTML=idForm();const set=()=>{for(const k of['name','code','sec','date'])$('#i-'+k).value=S.id?.[k]||'';if(!S.id)$('#i-date').value=new Date().toLocaleDateString('es-PE');$('#start').disabled=!!S.id;$$('#i-name,#i-code').forEach(e=>e.readOnly=!!S.id)};set();
+ $('#start').onclick=()=>{const id={name:$('#i-name').value.trim(),code:$('#i-code').value.trim(),sec:$('#i-sec').value.trim(),date:$('#i-date').value.trim()};
+  if(!id.name||!id.code){$('#idmsg').innerHTML='<b class="bad">Escribe tu nombre y tu código.</b>';return}S.id=id;save();set();onReady();go(1)};
+ let armed=false;$('#reset').onclick=()=>{if(!armed){armed=true;$('#reset').textContent='Pulsa otra vez para borrar todo';return}try{localStorage.removeItem(KEY)}catch(e){}S={id:null,calc:{},text:{},sel:{},runs:[],step:0};location.reload()};
+ if(S.id)onReady()}
+const B=[['H1','Aviso de estado del servicio en la app',5,8],['H2','Reintento seguro de pagos (sin cobro doble)',8,13],['H3','Monitoreo de la ruta de pago con alertas',5,10],['H4','Nuevos pagos de servicios',13,9],['H5','Ingreso con biometría',8,8],['H6','Modo oscuro',3,2],['H7','Registro de interrupciones de más de 30 min',3,9],['H8','Panel de reclamos para atención',5,5],['H9','Comprobante de pago descargable',3,4],['H10','Límite de reintentos contra fraude',5,7]].map(a=>({id:a[0],n:a[1],p:a[2],v:a[3]}));
+const P=[['test','Pruebas automatizadas (CI)',4,'Menos fallas al desplegar.'],['cd','Pipeline con rollback (CD)',4,'Despliegues frecuentes y recuperación rápida.'],['obs','Observabilidad (logs, métricas, alertas)',3,'Detecta y recupera antes.'],['iac','Infraestructura como código',3,'Menos errores de configuración.']].map(a=>({id:a[0],n:a[1],c:a[2],d:a[3]}));
+const DOD=['Código revisado por otra persona','Pruebas automáticas aprobadas','Revisión de seguridad','Monitoreo configurado','Documentación actualizada','Aceptado por el Product Owner'];
+const LEAN=[{id:'std',n:'Cambios estándar preaprobados (sin comité)',s:1,w:.2},{id:'test',n:'Pruebas automatizadas',s:3,w:.3},{id:'pipe',n:'Pipeline de despliegue',s:4,w:.1},{id:'wip',n:'Límite WIP en desarrollo',s:2,w:.4},{id:'form',n:'Formulario de registro completo desde el inicio',s:0,w:.5}];
+const EV=[{id:'e1',d:'Día 3 · Incidente en producción: fallan pagos con QR.',o:[['swarm','Todo el equipo deja su trabajo y lo atiende','Resuelve rápido; consume cerca de 1,5 días de capacidad.'],['guard','Atiende quien está de guardia y revierte el cambio','Consume medio día si hay pipeline con rollback; un día si no.'],['later','Se deja para el final del Sprint','No frena el desarrollo ahora.']]},
+ {id:'e2',d:'Día 4 · Gerencia pide "ya" una campaña promocional (8 puntos).',o:[['all','Aceptarla además de lo planificado','Todo entra al Sprint.'],['po','Negociar con el Product Owner','Va al Product Backlog para el siguiente Sprint.'],['swap','Cambiarla por trabajo no iniciado','Sale algo pendiente de tamaño similar, si lo hay.']]},
+ {id:'e3',d:'Día 7 · El desarrollador que conoce el core estará ausente dos días.',o:[['pair','Se cubre con conocimiento compartido (programación en pareja)','Baja un poco el ritmo.'],['extra','El resto hace horas extra','Se mantiene el ritmo.'],['scope','Se renegocia el alcance con el Product Owner','Sale lo de menor valor no iniciado.']]}];
+let D=null;
+function makeData(code){const r=rng('L2|'+code.toLowerCase());const d={work:[pick(r,[.5,1]),pick(r,[1,2]),between(r,12,24,2),between(r,4,8),pick(r,[1,2])],wait:[between(r,2,8),between(r,48,96,8),between(r,16,40,8),between(r,24,64,8),between(r,48,120,8)],
+ wipn:between(r,16,30,2),thr:pick(r,[4,5,6,8]),target:pick(r,[1,1.5,2]),cap:between(r,31,37),used:between(r,80,200,5)};
+ const n=between(r,10,16);d.dep=Array.from({length:n},(_,i)=>{const fail=r()<.25||i===2;return{day:Math.min(28,1+Math.floor((i+r())*28/n)),lead:between(r,1,9),fail,rec:fail?between(r,1,8):0,unpl:false}});
+ d.dep.forEach((x,i)=>{if(i&&d.dep[i-1].fail&&r()<.8)x.unpl=true});return d}
+const STEPS=['Registro','Aprobación (comité)','Desarrollo','Pruebas','Pase a producción'];
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const leanSel=()=>S.sel.lean||[];
+const improved=()=>{const w=[...D.work],q=[...D.wait];for(const id of leanSel()){const l=LEAN.find(x=>x.id===id);q[l.s]*=l.w;if(id==='test')w[3]=1}return{w:sum(w),q:sum(q),wl:w,ql:q}};
+const eff=(w,q)=>100*w/(w+q);
+function sim(c){const has=i=>c.pr.includes(i);let q=c.items.map(id=>({...B.find(b=>b.id===id),left:B.find(b=>b.id===id).p}));
+ const committed=sum(q.map(x=>x.p)),planned=q.map(x=>x.id);
+ const sw={2:1,3:.97,6:.82,9:.66}[c.wip],pc=sum(P.filter(p=>has(p.id)).map(p=>p.c));
+ const daily=(D.cap-pc)*sw/10;let act=[],todo=[...q],done=[],log=[],burn=[],snaps=[],factor=1;
+ for(let d=1;d<=10;d++){let cap=daily*factor,notes=[];
+  if(d===3){if(c.e1==='swarm'){cap=0;factor*=.93;notes.push('Todo el equipo atendió el incidente.')}else if(c.e1==='guard'){cap*=has('cd')?.5:0;notes.push(has('cd')?'La guardia revirtió en poco tiempo.':'Sin rollback, revertir tomó todo el día.')}else notes.push('El incidente quedó abierto y sigue afectando a clientes.')}
+  if(d===4){const x={id:'X',n:'Campaña promocional (urgente)',p:8,v:3,left:8};
+   if(c.e2==='all'){q.push(x);todo.push(x);factor*=.9;notes.push('Se sumó la campaña: el equipo cambia más de tarea.')}
+   else if(c.e2==='swap'){const out=[...todo].reverse().find(y=>y.p>=5&&!['H2','H3'].includes(y.id));if(out){q=q.filter(y=>y!==out);todo=todo.filter(y=>y!==out);q.push(x);todo.push(x);notes.push(`Salió "${out.n}" y entró la campaña.`)}else notes.push('No había trabajo sin iniciar para cambiar: la campaña no entró.')}
+   else notes.push('La campaña quedó en el Product Backlog.')}
+  if(d===7){if(c.e3==='pair'){factor*=.9;cap*=.9;notes.push('El conocimiento se compartió; el ritmo bajó un poco.')}else if(c.e3==='extra')notes.push('Se hicieron horas extra: aumenta el riesgo de errores.');
+   else{const out=[...todo].sort((a,b)=>a.v-b.v)[0];factor*=.85;cap*=.85;if(out){q=q.filter(y=>y!==out);todo=todo.filter(y=>y!==out);notes.push(`Se retiró "${out.n}" de acuerdo con el Product Owner.`)}else notes.push('No quedaba trabajo sin iniciar que retirar.')}}
+  while(act.length<c.wip&&todo.length){const x=todo.shift();x.start=d;act.push(x)}
+  let k=cap;while(k>1e-9&&act.length){const share=k/act.length;k=0;for(const x of act){const u=Math.min(share,x.left);x.left-=u;k+=share-u}
+   for(const x of act.filter(x=>x.left<1e-9)){x.end=d;done.push(x);notes.push('Terminado: '+x.n)}act=act.filter(x=>x.left>=1e-9)}
+  burn.push(Math.round(sum(q.map(x=>Math.max(0,x.left)))));snaps.push({todo:todo.map(x=>x.n),act:act.map(x=>x.n),done:done.map(x=>x.n)});log.push(notes.join(' ')||'Daily sin novedades; el trabajo avanza.')}
+ let cfr=35-(has('test')?17:0)-(has('iac')?7:0)-(has('cd')?4:0)+(c.e2==='all'?10:0)+(c.wip>=9?8:0)+(c.e3==='extra'?8:0)+(c.e1==='later'?10:0)-Math.min(6,c.dod.length);
+ let rec=6*(has('cd')?.35:1)*(has('obs')?.5:1)*(c.e1==='later'?3:1);if(done.some(x=>x.id==='H3'))rec*=.7;
+ const doneP=sum(done.map(x=>x.p)),value=sum(done.map(x=>x.v))-(c.e1==='later'?8:0),planDone=done.filter(x=>planned.includes(x.id)),pct=committed?100*sum(planDone.map(x=>x.p))/committed:0;
+ return{q,done,doneP,committed,pct,value,cfr:Math.max(5,cfr),rec,burn,snaps,log,score:Math.round(value*(1-Math.max(5,cfr)/100)-rec)}}
+const final=()=>{const c=S.runs[S.sel.final];return c?sim(c):null};
+const dep=()=>D.dep,fails=()=>dep().filter(x=>x.fail);
+const spent=()=>D.used,left=()=>100*(216-spent())/216;
+function defineCalc(){const def=(id,q,ans,tol,unit,hint,how)=>CALC[id]={q,ans,tol,unit,hint,how};
+ def('c1','Tiempo total de trabajo del cambio.',()=>sum(D.work),.05,'(h)','Suma solo las horas de trabajo.',()=>`${D.work.map(x=>fmt(x,x%1?1:0)).join(' + ')} = ${fmt(sum(D.work),1)} h`);
+ def('c2','Tiempo total de espera.',()=>sum(D.wait),.05,'(h)','Suma solo las horas de espera.',()=>`${D.wait.join(' + ')} = ${sum(D.wait)} h`);
+ def('c3','Eficiencia de flujo actual (%, 1 decimal).',()=>eff(sum(D.work),sum(D.wait)),.11,'(%)','trabajo ÷ (trabajo + espera) × 100.',()=>`${fmt(sum(D.work),1)} ÷ ${fmt(sum(D.work)+sum(D.wait),1)} = ${fmt(eff(sum(D.work),sum(D.wait)),1)} %`);
+ def('c4','Con tus 2 mejoras, ¿cuál es la nueva eficiencia de flujo? (%, 1 decimal)',()=>leanSel().length===2?eff(improved().w,improved().q):null,.11,'(%)','Usa la tabla mejorada: trabajo ÷ (trabajo + espera).',()=>{const i=improved();return`${fmt(i.w,1)} ÷ ${fmt(i.w+i.q,1)} = ${fmt(eff(i.w,i.q),1)} %`});
+ def('c5','Tiempo de entrega promedio actual (semanas, 2 decimales).',()=>D.wipn/D.thr,.011,'(semanas)','Trabajo en curso ÷ elementos terminados por semana.',()=>`${D.wipn} ÷ ${D.thr} = ${fmt(D.wipn/D.thr,2)} semanas`);
+ def('c6','¿Cuál debe ser el WIP máximo para lograr la meta de tiempo de entrega?',()=>D.thr*D.target,.01,'(elementos)','WIP = rendimiento × tiempo de entrega.',()=>`${D.thr} × ${fmt(D.target,1)} = ${fmt(D.thr*D.target)}`);
+ def('c7','Velocidad del Sprint final (puntos terminados).',()=>final()?final().doneP:null,.01,'(puntos)','Suma solo los puntos de elementos en "Terminado".',()=>`Puntos terminados = ${final().doneP}`);
+ def('c8','Porcentaje del compromiso inicial que se terminó (1 decimal).',()=>final()?final().pct:null,.6,'(%)','Puntos terminados del plan original ÷ puntos comprometidos × 100.',()=>`${fmt(final().pct*final().committed/100)} ÷ ${final().committed} = ${fmt(final().pct,1)} %`);
+ def('c9','Frecuencia de despliegue (despliegues por semana, 2 decimales).',()=>dep().length/4,.011,'(por semana)','Total de despliegues ÷ 4.',()=>`${dep().length} ÷ 4 = ${fmt(dep().length/4,2)}`);
+ def('c10','Tiempo de entrega del cambio promedio (días, 1 decimal).',()=>sum(dep().map(x=>x.lead))/dep().length,.06,'(días)','Promedio de la columna "Commit a producción".',()=>`${sum(dep().map(x=>x.lead))} ÷ ${dep().length} = ${fmt(sum(dep().map(x=>x.lead))/dep().length,1)} días`);
+ def('c11','Tasa de fallo de cambios (%, 1 decimal).',()=>100*fails().length/dep().length,.11,'(%)','Despliegues fallidos ÷ total × 100.',()=>`${fails().length} ÷ ${dep().length} = ${fmt(100*fails().length/dep().length,1)} %`);
+ def('c12','Tiempo promedio de recuperación de un despliegue fallido (horas, 1 decimal).',()=>sum(fails().map(x=>x.rec))/fails().length,.06,'(h)','Promedia solo los fallidos.',()=>`${sum(fails().map(x=>x.rec))} ÷ ${fails().length} = ${fmt(sum(fails().map(x=>x.rec))/fails().length,1)} h`);
+ def('c13','Tasa de retrabajo: % de despliegues no planificados (1 decimal).',()=>100*dep().filter(x=>x.unpl).length/dep().length,.11,'(%)','No planificados ÷ total × 100.',()=>`${dep().filter(x=>x.unpl).length} ÷ ${dep().length} = ${fmt(100*dep().filter(x=>x.unpl).length/dep().length,1)} %`);
+ def('c14','¿Qué % del presupuesto de error queda? (1 decimal; puede ser negativo)',left,.6,'(%)','Con 99,5 % hay 216 min. (216 − consumido) ÷ 216 × 100.',()=>`(216 − ${spent()}) ÷ 216 = ${fmt(left(),1)} %`)}
+function vsmTables(){const row=(n,a)=>`<tr><td>${n}</td>${a.map(x=>`<td>${fmt(x,x%1?1:0)}</td>`).join('')}</tr>`;const i=leanSel().length===2?improved():null;
+ $('#vsm').innerHTML=`<p>Así viaja hoy un cambio en tu área (tus datos):</p><div class="scroll"><table><tr><th>Paso</th>${STEPS.map(s=>`<th>${s}</th>`).join('')}</tr>${row('Trabajo (h)',D.work)}${row('Espera previa (h)',D.wait)}${i?row('Trabajo mejorado',i.wl)+row('Espera mejorada',i.ql):''}</table></div>`}
+function renderCase(){vsmTables();$('#little').innerHTML=`<div class="note">Hoy hay <b>${D.wipn} elementos en curso</b> y se terminan <b>${D.thr} por semana</b>. La meta es un tiempo de entrega de <b>${fmt(D.target,D.target%1?1:0)} semanas</b>.</div>`;
+ $('#capref').textContent=`Capacidad referencial de tu equipo: ${D.cap} puntos.`;
+ $('#deploys').innerHTML=`<table><tr><th>N.°</th><th>Día del mes</th><th>Commit a producción (días)</th><th>¿Falló?</th><th>Recuperación (h)</th><th>¿No planificado?</th></tr>${D.dep.map((x,i)=>`<tr><td>${i+1}</td><td>${x.day}</td><td>${x.lead}</td><td class="${x.fail?'bad':''}">${x.fail?'Sí':'No'}</td><td>${x.fail?x.rec:'—'}</td><td>${x.unpl?'Sí':'No'}</td></tr>`).join('')}</table>`;
+ $('#budget').innerHTML=`<div class="note">SLO mensual: 99,5 % (216 minutos de caída permitidos). Este mes ya se consumieron <b>${D.used} minutos</b>. Política: más de 50 % restante, lanzar normal; entre 25 % y 50 %, gradual; menos de 25 %, pausar.</div>`}
+const chk=(group,items,sel)=>{$(group).innerHTML=items.map(([v,t,s])=>`<label class="opt"><input type="checkbox" value="${esc(v)}" ${sel.includes(v)?'checked':''}><span><b>${t}</b>${s?`<small>${s}</small>`:''}</span></label>`).join('')};
+function renderPlan(){chk('#lean',LEAN.map(l=>[l.id,l.n,`Paso: ${STEPS[l.s]}. Su espera queda en ${l.w*100} %${l.id==='test'?' y el trabajo de pruebas baja a 1 h':''}.`]),leanSel());
+ chk('#bl',B.map(b=>[b.id,`${b.id} · ${b.n}`,`${b.p} puntos · valor ${b.v}`]),S.sel.bl||[]);chk('#dod',DOD.map(x=>[x,x]),S.sel.dod||[]);chk('#pr',P.map(p=>[p.id,p.n,`${p.d} Consume ${p.c} puntos.`]),S.sel.pr||[]);
+ $('#events').innerHTML=EV.map(e=>`<h3>${e.d}</h3><div class="grid">${e.o.map(o=>`<label class="opt"><input type="radio" name="${e.id}" value="${o[0]}" ${S.sel[e.id]===o[0]?'checked':''}><span><b>${o[1]}</b><small>${o[2]}</small></span></label>`).join('')}</div>`).join('');limits()}
+function limits(){const bl=B.filter(b=>(S.sel.bl||[]).includes(b.id));$('#pts').textContent=sum(bl.map(b=>b.p));$('#val').textContent=sum(bl.map(b=>b.v));
+ $$('#pr input').forEach(i=>i.disabled=!i.checked&&(S.sel.pr||[]).length>=2);$$('#lean input').forEach(i=>i.disabled=!i.checked&&leanSel().length>=2);
+ const m=[];if(!bl.length)m.push('elegir historias en Planning');if(EV.some(e=>!S.sel[e.id]))m.push('responder los 3 imprevistos');$('#run').disabled=!!m.length;$('#why').textContent=m.length?'Falta: '+m.join(' y ')+'.':''}
+const chartBurn=f=>barChart({labels:f.burn.map((_,i)=>'D'+(i+1)),values:f.burn,min:0,max:Math.max(10,f.committed+8),unit:'Puntos pendientes'});
+const evName=(i,v)=>EV[i].o.find(o=>o[0]===v)[1];
+const planTxt=c=>`${c.items.join(', ')} · WIP ${c.wip===9?'sin límite':c.wip} · ${P.filter(p=>c.pr.includes(p.id)).map(p=>p.n).join(' + ')||'sin prácticas'} · ${c.e1}/${c.e2}/${c.e3}`;
+function showDay(){const f=final();if(!f)return;const d=+$('#day').value,s=f.snaps[d-1];$('#daytxt').innerHTML=`<b>Día ${d}:</b> ${esc(f.log[d-1])}`;$('#kan').innerHTML=[['Por hacer',s.todo],['En curso',s.act],['Terminado',s.done]].map(([h,a])=>`<div><b>${h} (${a.length})</b>${a.map(x=>`<i>${x}</i>`).join('')}</div>`).join('')}
+function renderRuns(){const f=final();$('#res').hidden=!f;$('#need').hidden=!!f;if(!f)return;const k=(t,v,c='')=>`<div class="kpi"><span>${t}</span><b class="${c}">${v}</b></div>`;
+ $('#kpis').innerHTML=k('Elementos terminados',f.done.length+' / '+f.q.length)+k('Puntos comprometidos',f.committed)+k('Valor entregado',f.value)+k('Fallo de cambios estimado',f.cfr+' %',f.cfr<=15?'good':'bad')+k('Recuperación estimada',fmt(f.rec,1)+' h',f.rec<=2?'good':'bad')+k('Puntaje',f.score);
+ $('#burn').innerHTML=chartBurn(f);showDay();
+ $('#runs').innerHTML='<tr><th>Final</th><th>Plan</th><th>Terminados</th><th>Valor</th><th>Puntaje</th></tr>'+S.runs.map((c,i)=>{const x=sim(c);return`<tr><td><input type="radio" name="final" value="${i}" ${S.sel.final==i?'checked':''} aria-label="Elegir corrida ${i+1}"></td><td>${i+1}. ${planTxt(c)}</td><td>${x.done.length}/${x.q.length}</td><td>${x.value}</td><td>${x.score}</td></tr>`}).join('')}
+const IDS=['c1','c2','c3','c4','c5','c6','c7','c8','c9','c10','c11','c12','c13','c14'];
+function missing(){const m=[];if(leanSel().length!==2)m.push('elegir 2 mejoras Lean');if(S.runs.length<2)m.push('ejecutar al menos 2 Sprints distintos ('+S.runs.length+' hechos)');const p=IDS.filter(i=>!S.calc[i]?.v).length;if(p)m.push(p+' cálculos sin responder');if(!$('#dec').value)m.push('decidir sobre el presupuesto de error');
+ const s=$$('textarea[data-min]').filter(t=>words(t.value)<+t.dataset.min).length;if(s)m.push(s+' textos bajo el mínimo de palabras');return m}
+async function report(){const f=final(),c=S.runs[S.sel.final],tx=id=>['p',S.text[id]?.trim()||'(sin responder)'],q=id=>['h2',label($('#'+id))],i=leanSel().length===2?improved():null;
+ const b=[['title','Informe de laboratorio 2: Lean IT, Scrum y DevOps'],['t',[['Dato','Detalle'],['Estudiante',S.id.name],['Código',S.id.code],['Sección',S.id.sec||'—'],['Fecha',S.id.date],['Curso','Gestión de Servicios TI · Unidad 4']],[2600,6760]],
+ ['p',`Avance: ${calcScore(IDS)} de ${IDS.length} cálculos correctos sin ver la solución · ${S.runs.length} Sprints simulados.${missing().length?' Pendiente: '+missing().join('; ')+'.':''}`],
+ ['h1','1. Mapa de flujo de valor'],['t',[['Fila',...STEPS],['Trabajo (h)',...D.work],['Espera (h)',...D.wait],...(i?[['Trabajo mejorado',...i.wl.map(x=>fmt(x,x%1?1:0))],['Espera mejorada',...i.ql.map(x=>fmt(x,x%1?1:0))]]:[])],[2160,1300,1700,1450,1250,1500]],
+ ['p','Mejoras elegidas: '+(leanSel().map(x=>LEAN.find(l=>l.id===x).n).join('; ')||'ninguna')],['t',calcRows(IDS.slice(0,4)),[500,3260,1200,2160,1300,940]],q('t-vsm'),tx('t-vsm'),
+ ['h2','Ley de Little'],['p',`WIP ${D.wipn}, rendimiento ${D.thr} por semana, meta ${fmt(D.target,1)} semanas.`],['t',calcRows(['c5','c6']),[500,3260,1200,2160,1300,940]],
+ ['h1','2. Sprint Planning'],['p','Sprint Goal: '+(S.text['t-goal']||'(sin responder)')],['p','Definición de Terminado: '+((S.sel.dod||[]).join('; ')||'sin criterios')]];
+ if(f){b.push(['t',[['ID','Historia','Puntos','Valor','Estado'],...f.q.map(x=>[x.id,x.n,x.p,x.v,x.end?'Terminado (día '+x.end+')':x.start?'En curso':'Por hacer'])],[700,4660,900,900,2200]],
+  ['p',`Límite WIP: ${c.wip===9?'sin límite':c.wip}. Prácticas: ${P.filter(p=>c.pr.includes(p.id)).map(p=>p.n).join('; ')||'ninguna'}.`],
+  ['h1','3. Ejecución del Sprint'],['t',[['Imprevisto','Mi decisión'],...EV.map((e,k)=>[e.d,evName(k,c[e.id])])],[4680,4680]],['img',await svgPng(chartBurn(f))],['t',[['Día','Qué ocurrió','Puntos pendientes'],...f.log.map((l,k)=>[k+1,l,f.burn[k]])],[700,7260,1400]],
+  ['h2','Sprints probados'],['t',[['N.°','Plan','Terminados','Valor','Puntaje'],...S.runs.map((r,k)=>{const x=sim(r);return[k+1+(S.sel.final==k?' (final)':''),planTxt(r),x.done.length+'/'+x.q.length,x.value,x.score]})],[900,5460,1200,900,900]])}
+ else b.push(['p','(Aún no se ejecutó el Sprint.)']);
+ b.push(['t',calcRows(['c7','c8']),[500,3260,1200,2160,1300,940]],q('t-review'),tx('t-review'),q('t-compare'),tx('t-compare'),
+ ['h1','4. Métricas DORA'],['t',[['N.°','Día','Commit a producción (días)','¿Falló?','Recuperación (h)','No planificado'],...D.dep.map((x,k)=>[k+1,x.day,x.lead,x.fail?'Sí':'No',x.fail?x.rec:'—',x.unpl?'Sí':'No'])],[800,900,2400,1300,1960,2000]],['t',calcRows(['c9','c10','c11','c12','c13']),[500,3260,1200,2160,1300,940]],q('t-dora'),tx('t-dora'),
+ ['h1','5. Presupuesto de error'],['p',`Consumido: ${D.used} de 216 minutos. Decisión: ${$('#dec').value||'(sin decidir)'}.`],['t',calcRows(['c14']),[500,3260,1200,2160,1300,940]],tx('t-budget'),
+ ['h1','6. Retrospectiva'],tx('t-retro'),['h1','7. Aplicación a la realidad peruana'],tx('t-apply'),
+ ['h1','8. Evaluación del docente'],['t',[['Criterio','Puntaje máximo','Puntaje'],['Flujo Lean y Ley de Little','4',''],['Planificación y ejecución del Sprint','5',''],['Métricas DORA y presupuesto de error','5',''],['Interpretación y retrospectiva','6',''],['TOTAL','20','']],[5400,1980,1980]],['p','Cifras ficticias y modelo didáctico: los efectos de cada decisión son supuestos de la simulación.']);
+ return b}
+async function showPreview(){$('#check').innerHTML=missing().length?`<div class="note"><b>Te falta:</b> ${missing().join('; ')}.</div>`:'<div class="note">Informe completo.</div>';const r=await report();$('#preview').innerHTML=preview(r);return r}
+window.onStep=i=>{if(!D)return;if(i>0&&i<5){renderCalc();limits();renderRuns()}if(i===5)showPreview()};
+function ready(){D=makeData(S.id.code);defineCalc();renderCase();renderPlan();renderCalc();renderRuns()}
+load('wayra-lab2-v2');initNav();initText();
+for(const e of $$('[data-keep]'))if(S.sel[e.id]!==undefined)e.value=S.sel[e.id];
+document.addEventListener('change',e=>{const t=e.target,g=t.closest('#lean,#bl,#dod,#pr');
+ if(t.matches('[data-keep]')){S.sel[t.id]=t.value;save()}
+ if(g){S.sel[g.id]=$$('#'+g.id+' input:checked').map(x=>x.value);save();limits();if(g.id==='lean'){vsmTables();paint('c4')}}
+ if(/^e\d$/.test(t.name)){S.sel[t.name]=t.value;save();limits()}
+ if(t.name==='final'){S.sel.final=+t.value;save();renderRuns();paint('c7');paint('c8')}});
+$('#day').oninput=showDay;
+$('#run').onclick=()=>{const c={items:[...S.sel.bl],wip:+$('#wip').value,pr:[...(S.sel.pr||[])],dod:[...(S.sel.dod||[])],e1:S.sel.e1,e2:S.sel.e2,e3:S.sel.e3};const key=x=>JSON.stringify({...x,items:[...x.items].sort(),pr:[...x.pr].sort(),dod:x.dod.length});let i=S.runs.findIndex(x=>key(x)===key(c));if(i<0){S.runs.push(c);i=S.runs.length-1}S.sel.final=i;save();$('#day').value=1;renderRuns();paint('c7');paint('c8');$('#res').scrollIntoView({behavior:'smooth'})};
+$('#prev').onclick=showPreview;$('#copy').onclick=async()=>{await showPreview();copyReport()};
+let building=false;$('#dl').onclick=async()=>{if(building)return;building=true;try{await saveFile(docx(await showPreview()),fileName('Lab2_Agil'))}finally{building=false}};
+initId(ready);go(S.step||0);
+</script></body></html>
